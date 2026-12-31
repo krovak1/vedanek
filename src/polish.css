@@ -1,0 +1,22 @@
+body{background:linear-gradient(180deg,var(--p) 0,#f6f8fc 325px) fixed;letter-spacing:-.12px}
+header{padding-top:14px}.brand{font-weight:900;letter-spacing:-1.1px}.stats{background:#ffffffc9;border-radius:20px;align-items:center;padding:4px 4px 4px 12px}.stats .chip{box-shadow:none;background:var(--p);color:var(--g);border-color:transparent;border-radius:17px}
+.panel,button,input,select{border-color:#dfe5ef}.panel{box-shadow:0 6px 24px #17244706;border-radius:21px}
+button,input,select{touch-action:manipulation}button{box-shadow:0 2px #dce2ed}
+button.flat,nav button{box-shadow:none}button:active{transform:translateY(2px);box-shadow:none}
+.hero{background:radial-gradient(circle at 87% 48%,#ffffff18 0 18%,transparent 18.5%),linear-gradient(120deg,var(--g),var(--a));padding:20px;border-radius:26px;box-shadow:0 8px 18px #17244712}
+.hero svg{filter:drop-shadow(0 6px 4px #10184422)}.hero h1{letter-spacing:-.85px}
+.hero .bar{background:#ffffff44;margin:10px 0 15px;height:6px}.hero .bar div{background:#80f0d7}
+.subject{display:flex;align-items:center;gap:6px;font-size:14px;min-height:54px;padding:9px 8px;background:#ffffffed;border:1px solid #dfe5ef}
+.subject i{margin:0;display:grid;place-items:center;flex:none}.subject svg{width:21px;height:21px}
+.subject.on{color:var(--g);border:1px solid var(--a);box-shadow:inset 0 0 0 1px var(--a),0 2px var(--a);background:var(--p)}
+.item:not(.main) .num:not(.done){border-radius:50%}.item{padding:14px;gap:11px}.item .grow{overflow-wrap:anywhere}
+.item:not(.main) b{font-size:13px;letter-spacing:1px}.bar{height:8px}.bar div{background:linear-gradient(90deg,var(--a),var(--g))}
+.hint,.bad,.ok{line-height:1.55}.ok h3:before{content:'✓  '}.bad h3:before{content:'↻  '}
+nav{border:1px solid #e8ebf2;box-shadow:0 -4px 24px #1724470d;gap:3px}nav button.on{box-shadow:none}
+#fxSwitch[aria-checked=true]{background:var(--p);border-color:var(--a);color:var(--g)}
+#fxSwitch{font-size:14px;padding:9px 14px}.goalBadge{background:#ffefb6;color:#805000;font-weight:750;border-radius:12px;padding:10px;margin-top:8px}
+@media(min-width:650px){.subject{justify-content:center}.hero{padding:25px 32px}.hero svg{width:150px}}
+@media(max-width:370px){.subject{font-size:13px;gap:5px;padding:8px 5px}.subject svg{width:18px}.stats{font-size:13px}.brand{font-size:21px}.hero{padding:16px}}
+@media(max-width:345px){.subject{flex-direction:column;justify-content:center}.stats{gap:4px}.stats .chip{max-width:70px;overflow:hidden;text-overflow:ellipsis}.hero svg{width:25%}}
+@media(prefers-reduced-motion:no-preference){.ok,.bad,.goalBadge{animation:appear .24s ease-out}.hero svg{animation:peek .38s ease-out}.bar div{transition:width .25s ease}@keyframes appear{from{opacity:.4;transform:translateY(6px)}}@keyframes peek{from{transform:rotate(-6deg) scale(.92)}}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
