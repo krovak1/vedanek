@@ -1,0 +1,9 @@
+build/
+*.p12
+*.pass
+*.jks
+*.keystore
+*.key
+*.pem
+.env
+__pycache__/
