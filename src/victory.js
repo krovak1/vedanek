@@ -26,7 +26,7 @@ function victory(z,pass,pct,n){
  return `<section class="podium ${pass?'winner':''}" aria-live="polite">
  ${pass?burst():''}<div class="tag">${esc(z.title)}${z.mode==='path'?' · Lekce '+(z.l+1):''}</div>
  <div class="trophies" role="img" aria-label="Získané hvězdy ${n} ze 3">${[0,1,2].map(i=>prizeStar(i,n)).join('')}</div>
- <div class="champ">${owl}</div>
+ <div class="champ">${ota(pass?'win':'oops')}</div>
  <h1>${title}</h1><p>${msg}</p>
  <div class="scoreline"><div><strong>${z.correct} / ${z.pos}</strong>Správně</div><div><strong>${pct} %</strong>Úspěšnost</div><div><strong>+${z.stars} ★</strong>Body</div></div>
  ${won?'<div class="goalBadge">✓ Denní cíl splněn!</div>':''}</section>`
@@ -35,5 +35,6 @@ function nextAction(z,pass){
  if(z.mode!=='path')return ''
  if(!pass)return `<button class="main full" onclick="start(${z.id},${z.l})">Zkusit znovu ↻</button>`
  const next=z.l<2?`start(${z.id},${z.l+1})`:D[z.id].i<51?`lesson(${z.id+1})`:'training()'
- return `<button class="main full" onclick="${next}">${z.l<2?'Další lekce':D[z.id].i<51?'Další téma':'Maturitní trénink'} →</button>`
+ const reward=z.badge==null?'':`<button class="full treasure" onclick="G=${z.badge};treasure()">🎁 Otevřít truhlu s odznakem</button>`
+ return `${reward}<button class="main full" onclick="${next}">${z.l<2?'Další lekce':D[z.id].i<51?'Další téma':'Maturitní trénink'} →</button>`
 }

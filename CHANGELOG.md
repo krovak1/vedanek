@@ -1,3 +1,9 @@
+## Vědánek 1.1.0
+
+V každém předmětu tě na mapě provází sova Ota. Splň 12 lekcí v kapitole a otevři truhlu. Ve svém profilu najdeš sbírku 52 odznaků i ukázky zvuků. Nové efekty rozlišují správnou odpověď, chybu, úspěšnou sérii, splnění cíle i vítězství. Při aktualizaci se odznaky dopočítají z uloženého postupu.
+
+Celá aplikace používá bezpatkové písmo Nunito včetně české diakritiky, formulářů a popisků v pokusech.
+
 ## Vědánek 1.0.1
 
 Po splnění úkolu tě čekají až tři zlaté hvězdy, skákající sova Ota, konfety a vítězné tadá. Každá hvězda se rozsvítí s vlastním zacinkáním.

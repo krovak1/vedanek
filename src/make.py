@@ -1,4 +1,4 @@
-import json,re,math
+import json,re,math,base64
 from pathlib import Path
 cases=Path('pripady').read_text().splitlines()
 rows=[]
@@ -25,4 +25,4 @@ for file,key,n,m in [('plan','PLAN',52,3),('hloubka','H',208,4)]:
  assert len(table)==n and all(len(r)==m and all(r) for r in table)
  data+='const '+key+'='+json.dumps(table,ensure_ascii=False)+';'
 data+='D.forEach((x,i)=>x.h=H[i]);'
-Path('assets/index.html').write_text(Path('page').read_text().replace('/*DATA*/',data).replace('/*EFFECTS*/',Path('effects.js').read_text()+'\n'+Path('victory.js').read_text()).replace('/*POLISH*/',Path('polish.css').read_text()).replace('/*CHAPTERS*/',Path('chapters.js').read_text()))
+Path('assets/index.html').write_text(Path('page').read_text().replace('/*DATA*/',data).replace('/*ADVENTURE*/',Path('adventure.js').read_text()).replace('</html>', '<!-- '+Path('OFL.txt').read_text()+' -->\n</html>').replace('/*EFFECTS*/',Path('effects.js').read_text()+'\n'+Path('victory.js').read_text()).replace('/*POLISH*/',Path('polish.css').read_text()+Path('adventure.css').read_text().replace('FONTDATA',base64.b64encode(Path('nunito.ttf').read_bytes()).decode())).replace('/*CHAPTERS*/',Path('chapters.js').read_text()))
