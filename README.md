@@ -1,10 +1,10 @@
-# Vědánek 1.0.0
+# Vědánek 1.0.1
 
-[Android APK](https://github.com/krovak1/vedanek/releases/download/v1.0.0/Vedanek-1.0.0.apk) · [Offline HTML](https://github.com/krovak1/vedanek/releases/download/v1.0.0/Vedanek-1.0.0.html) · [Vydání](https://github.com/krovak1/vedanek/releases/tag/v1.0.0)
+[Android APK](https://github.com/krovak1/vedanek/releases/download/v1.0.1/Vedanek-1.0.1.apk) · [Offline HTML](https://github.com/krovak1/vedanek/releases/download/v1.0.1/Vedanek-1.0.1.html) · [Vydání](https://github.com/krovak1/vedanek/releases/tag/v1.0.1)
 
 Zvuky se generují přímo v zařízení. V části Profil → Zvukové efekty je můžeš vypnout, upravit jejich hlasitost a vyzkoušet obě odpovědi. Toto nastavení se zálohuje v každém profilu samostatně. Předčítání je na efektech nezávislé.
 
-Android ID je `cz.krovak1.vedanek`, versionCode 3. Otisk SHA-256 veřejného certifikátu pro GitHub APK je `45:19:72:FF:57:89:13:AE:C8:AC:50:2E:C0:31:CA:F0:EB:8E:3A:E5:52:09:10:0C:C3:DD:82:92:24:D3:60:0B`.
+Android ID je `cz.krovak1.vedanek`, versionCode 4. Otisk SHA-256 veřejného certifikátu pro GitHub APK je `45:19:72:FF:57:89:13:AE:C8:AC:50:2E:C0:31:CA:F0:EB:8E:3A:E5:52:09:10:0C:C3:DD:82:92:24:D3:60:0B`.
 
 Český offline trenažér čtyř předmětů. Android 7+ s aktuálním System WebView nebo moderní prohlížeč. V aplikaci není účet, reklama ani oprávnění INTERNET. Předčítání používá syntézu řeči zařízení, pro práci bez připojení si zvol český offline hlas.
 
@@ -20,7 +20,7 @@ Zálohuj před odinstalováním i přechodem na jiný podpis. Záloha JSON obsah
 
 ## Sestavení na Linuxu x86_64
 
-Potřeba je Python 3, Java 21 s keytool, Bash, curl, zip, unzip a OpenSSL. Spusť bash src/build.sh. Při prvním spuštění se do build stáhne ECJ, D8, aapt2, apksig a knihovny Androidu. Skript generuje vlastní lokální testovací klíč build/test.p12 a heslo build/test.pass. Neukládej je do veřejného repozitáře. Vygenerovaný klíč nepodepíše kompatibilní aktualizaci dodané APK. Výstup je build/Vedanek-1.0.0.apk. Při vlastním sestavení nepřepisuj vydané APK v release. Pro vlastní distribuci zvol před prvním vydáním trvalý podpis.
+Potřeba je Python 3, Java 21 s keytool, Bash, curl, zip, unzip a OpenSSL. Spusť bash src/build.sh. Při prvním spuštění se do build stáhne ECJ, D8, aapt2, apksig a knihovny Androidu. Skript generuje vlastní lokální testovací klíč build/test.p12 a heslo build/test.pass. Neukládej je do veřejného repozitáře. Vygenerovaný klíč nepodepíše kompatibilní aktualizaci dodané APK. Výstup je build/Vedanek-1.0.1.apk. Při vlastním sestavení nepřepisuj vydané APK v release. Pro vlastní distribuci zvol před prvním vydáním trvalý podpis.
 
 Samotná webová verze se sestaví příkazem (cd src && python3 make.py). Upravuj šablonu src/page a datové soubory fyzika, elektronika, elektrotechnika, chemie, pripady, ustni, hloubka a plan. Kapitoly a pokusy upravuj v src/chapters.js. Zachovej pořadí identifikátorů témat. Soubor assets/index.html je generovaný.
 
@@ -33,3 +33,15 @@ Fyzika začíná 6. třídou ZŠ, chemie 8. třídou ZŠ a oba elektro obory 1. 
 Každá kapitola má úvod a každé téma rozšiřující otázku s podrobným rozborem. Samostatnou sadu těchto čtyř otázek otevři v Tréninku tlačítkem Rozšíření. Některé příklady přesahují zvolenou třídu. Při procházení jednotlivého tématu jsou dobrovolné a neudělují hvězdy. V tréninku se odpovědi započítají do opakování. Maturitní trénink sestaví 24 otázek ze všech čtyř ročníků SŠ, z toho šest rozšiřujících.
 
 Každý předmět má základní a rozšířený pokus. V nabídce Pokusy zvol druhou kartu pro graf rychlosti při rozjezdu, amplitudovou modulaci, odporový dělič se zátěží nebo ředění roztoku.
+## Vědánek 1.0.1
+
+Po splnění úkolu tě čekají až tři zlaté hvězdy, skákající sova Ota, konfety a vítězné tadá. Každá hvězda se rozsvítí s vlastním zacinkáním.
+
+- Tři správné odpovědi bez pomoci v řadě spustí bonusový efekt. Nové zvuky provázejí také začátek lekce, nápovědu, přepínání obrazovek a výsledky.
+- Nejlepší hodnocení každé postupové lekce najdeš u lekce i v záloze profilu. Předchozí pokrok zůstává zachovaný.
+- Z výsledku lze rovnou pokračovat další lekcí. Při neúspěchu můžeš úkol zopakovat.
+- V profilu lze přehrát ukázku vítězného zvuku, upravit hlasitost nebo efekty vypnout. Při omezení pohybu v systému se výsledky zobrazí bez animace.
+
+Za splnění máš jednu hvězdu. Za alespoň 80 % bez nápovědy nebo bezchybný výsledek s nápovědou získáš dvě. Vše správně bez pomoci znamená tři. Hvězdy za lekci se počítají odděleně od denních bodů.
+
+APK používá stejný podpis jako 1.0.0. Pro Android stáhni APK, pro počítač HTML.

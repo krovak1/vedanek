@@ -25,4 +25,4 @@ for file,key,n,m in [('plan','PLAN',52,3),('hloubka','H',208,4)]:
  assert len(table)==n and all(len(r)==m and all(r) for r in table)
  data+='const '+key+'='+json.dumps(table,ensure_ascii=False)+';'
 data+='D.forEach((x,i)=>x.h=H[i]);'
-Path('assets/index.html').write_text(Path('page').read_text().replace('/*DATA*/',data).replace('/*EFFECTS*/',Path('effects.js').read_text()).replace('/*POLISH*/',Path('polish.css').read_text()).replace('/*CHAPTERS*/',Path('chapters.js').read_text()))
+Path('assets/index.html').write_text(Path('page').read_text().replace('/*DATA*/',data).replace('/*EFFECTS*/',Path('effects.js').read_text()+'\n'+Path('victory.js').read_text()).replace('/*POLISH*/',Path('polish.css').read_text()).replace('/*CHAPTERS*/',Path('chapters.js').read_text()))

@@ -1,11 +1,12 @@
-## Vědánek 1.0.0
+## Vědánek 1.0.1
 
-České offline procvičování fyziky, chemie, elektroniky a elektrotechniky. Pro Android 7 a novější s aktuálním System WebView nebo pro moderní webový prohlížeč.
+Po splnění úkolu tě čekají až tři zlaté hvězdy, skákající sova Ota, konfety a vítězné tadá. Každá hvězda se rozsvítí s vlastním zacinkáním.
 
-- 208 témat, 624 postupových lekcí, 52 slovních úloh a 208 rozšiřujících příkladů s vysvětlením.
-- Fyzika od 6. třídy, chemie od 8. třídy, elektronika a elektrotechnika od 1. ročníku SŠ.
-- Osm interaktivních pokusů a maturitní trénink.
-- Nové zvukové efekty tlačítek, odpovědí, ukončení lekce, splnění cíle a pokusů. Hlasitost a vypínač jsou v Profilu.
-- Upravený vzhled, viditelný postup předmětem, místní profily a zálohy JSON.
+- Tři správné odpovědi bez pomoci v řadě spustí bonusový efekt. Nové zvuky provázejí také začátek lekce, nápovědu, přepínání obrazovek a výsledky.
+- Nejlepší hodnocení každé postupové lekce najdeš u lekce i v záloze profilu. Předchozí pokrok zůstává zachovaný.
+- Z výsledku lze rovnou pokračovat další lekcí. Při neúspěchu můžeš úkol zopakovat.
+- V profilu lze přehrát ukázku vítězného zvuku, upravit hlasitost nebo efekty vypnout. Při omezení pohybu v systému se výsledky zobrazí bez animace.
 
-Pro Android stáhni APK. Pro počítač otevři stažený HTML soubor v prohlížeči. Soubor DER je veřejný podpisový certifikát. APK zachovává podpis bety 0.2. Před aktualizací doporučujeme zálohovat profily. Při změně cesty k HTML může být potřeba zálohu načíst.
+Za splnění máš jednu hvězdu. Za alespoň 80 % bez nápovědy nebo bezchybný výsledek s nápovědou získáš dvě. Vše správně bez pomoci znamená tři. Hvězdy za lekci se počítají odděleně od denních bodů.
+
+APK používá stejný podpis jako 1.0.0. Pro Android stáhni APK, pro počítač HTML.

@@ -1,8 +1,8 @@
-name: Vědánek 1.0.0
+name: Vědánek 1.0.1
 on:
   push:
     branches: [main]
-    paths: ['release/Vedanek-1.0.0.apk', '.github/workflows/release.yml']
+    paths: ['release/Vedanek-1.0.1.apk', '.github/workflows/release.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,18 +17,18 @@ jobs:
       - name: Ověření podpisu, verze a obsahu
         run: |
           set -euo pipefail
-          echo "7f2f8d216f00f76d6543bcf1c8184f80d959c94fbb4b331c47f94cc03d942ca1  release/Vedanek-1.0.0.apk" | sha256sum -c -
-          echo "451972ff578913aec8ac502ec031caf0eb8e3ae55209100cc3dd829224d3600b  release/Vedanek-1.0.0.der" | sha256sum -c -
+          echo "f808add88ead05ba979ec5aca3b58790a3ab0cb61e7f5d957636f3cea4743981  release/Vedanek-1.0.1.apk" | sha256sum -c -
+          echo "451972ff578913aec8ac502ec031caf0eb8e3ae55209100cc3dd829224d3600b  release/Vedanek-1.0.1.der" | sha256sum -c -
           sdk=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
-          "$sdk" verify --print-certs release/Vedanek-1.0.0.apk | tee verify.txt
+          "$sdk" verify --print-certs release/Vedanek-1.0.1.apk | tee verify.txt
           grep -F '451972ff578913aec8ac502ec031caf0eb8e3ae55209100cc3dd829224d3600b' verify.txt
           (cd src && python3 make.py)
-          unzip -p release/Vedanek-1.0.0.apk assets/index.html | cmp - src/assets/index.html
-          cp src/assets/index.html release/Vedanek-1.0.0.html
-          (cd release && sha256sum Vedanek-1.0.0.* > SHA256SUMS.txt)
+          unzip -p release/Vedanek-1.0.1.apk assets/index.html | cmp - src/assets/index.html
+          cp src/assets/index.html release/Vedanek-1.0.1.html
+          (cd release && sha256sum Vedanek-1.0.1.* > SHA256SUMS.txt)
       - name: Zveřejnit stabilní verzi
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.0.0 release/Vedanek-1.0.0.{apk,html,der} release/SHA256SUMS.txt --target "$GITHUB_SHA" --title "Vědánek 1.0.0" --notes-file CHANGELOG.md --latest
-          gh release view v1.0.0 --json url,isDraft,isPrerelease,assets
+          gh release create v1.0.1 release/Vedanek-1.0.1.{apk,html,der} release/SHA256SUMS.txt --target "$GITHUB_SHA" --title "Vědánek 1.0.1" --notes-file CHANGELOG.md --latest
+          gh release view v1.0.1 --json url,isDraft,isPrerelease,assets

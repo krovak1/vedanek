@@ -23,6 +23,29 @@ nav{border:1px solid #e8ebf2;box-shadow:0 -4px 24px #1724470d;gap:3px}nav button
 @media(max-width:345px){.subject{flex-direction:column;justify-content:center}.stats{gap:4px}.stats .chip{max-width:70px;overflow:hidden;text-overflow:ellipsis}.hero svg{width:25%}}
 @media(prefers-reduced-motion:no-preference){.ok,.bad,.goalBadge{animation:appear .24s ease-out}.hero svg{animation:peek .38s ease-out}.bar div{transition:width .25s ease}@keyframes appear{from{opacity:.4;transform:translateY(6px)}}@keyframes peek{from{transform:rotate(-6deg) scale(.92)}}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.podium{position:relative;isolation:isolate;overflow:hidden;text-align:center;border-radius:28px;padding:24px 16px 18px;margin:6px 0 16px;color:#fff;background:radial-gradient(ellipse at 50% 32%,#405fa1,#192f64);box-shadow:0 10px 24px #17244724}
+.podium.winner{background:radial-gradient(ellipse at 50% 34%,#8461ed 0,#4639b4 44%,#21256c 94%)}
+.winner:before{content:'';position:absolute;inset:-60%;z-index:-1;background:repeating-conic-gradient(from 6deg at 50% 44%,#ffffff0d 0 10deg,transparent 10deg 22deg);mask-image:radial-gradient(ellipse at 50% 44%,black 6%,transparent 42%)}
+.podium .tag{line-height:1.55;letter-spacing:1px;color:#e3e7ff}.trophies{position:relative;display:flex;justify-content:center;align-items:flex-start;height:117px;gap:3px;margin:10px auto 0;max-width:290px}
+.prize{width:28%;margin-top:32px;transform:rotate(-13deg)}.prize:nth-child(2){width:35%;margin-top:0;transform:none}.prize:last-child{transform:rotate(13deg)}
+.prize svg{display:block;width:100%;overflow:visible}.prize.lit svg{filter:drop-shadow(0 4px 8px #ffc14c66)}
+.champ{position:relative;margin:-18px auto 0;width:109px}.champ svg{display:block}
+.podium h1{font-size:clamp(23px,6.8vw,33px);margin:10px 0 6px}.podium p{font-size:15px;margin:4px auto 16px;max-width:340px;color:#f6f5ff}
+.scoreline{display:flex;border-radius:18px;background:#0e154155;padding:13px 0;border:1px solid #ffffff25}.scoreline div{flex:1;font-size:12px;color:#e2e5ff}.scoreline div+div{border-left:1px solid #ffffff36}.scoreline strong{display:block;color:white;font-size:20px;margin-bottom:3px}.scoreline div:last-child strong{color:#ffe27a}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}.confetti i{position:absolute;top:-16px;width:7px;height:13px;border-radius:2px}.confetti i:nth-child(3n){border-radius:100%;height:7px}
+.bestStars{display:inline-block;color:#975500;background:#fff2c2;letter-spacing:1px;font-size:14px;padding:2px 6px;border-radius:8px;margin-top:5px}
+.combo{display:inline-block;background:#ffe89f;color:#7e4500;border-radius:30px;font-weight:800;font-size:14px;padding:5px 12px;margin:6px 0}
+@media(prefers-reduced-motion:no-preference){
+ .prize.lit svg{animation:winStar .45s var(--delay) both}
+ .confetti i{animation:rain var(--life) var(--delay) ease-in both}
+ .winner .champ svg{animation:jump .62s .67s both}
+ .winner h1{animation:winStar .42s .74s backwards}
+ .combo,.bestStars{animation:winStar .35s both}
+ @keyframes winStar{0%{opacity:0;transform:scale(.3) rotate(-8deg)}58%{opacity:1;transform:scale(1.16) rotate(4deg)}100%{opacity:1;transform:scale(1)}}
+ @keyframes jump{0%,100%{transform:none}20%{transform:scale(1.05,.93)}55%{transform:translateY(-13px) rotate(8deg)}}
+ @keyframes rain{0%{transform:translate(0,-15px) rotate(0)}100%{transform:translate(var(--drift),600px) rotate(700deg)}}
+}
+.podium>:not(.confetti){position:relative;z-index:3}
 
 </style>
 <header id="head"></header><main id="box"></main><nav id="nav"></nav>
@@ -31,15 +54,36 @@ const D=[{"t": "Délka", "d": "Přilož nulu pravítka k začátku předmětu. K
 // Short synthesized UI sounds. No audio files, network or speech API needed.
 let audioCtx, effectSeq=0
 const effects={
- tap:[[0,650,395,.062,.047]],
- right:[[0,550,850,.12,.064],[.072,945,1120,.16,.048]],
- wrong:[[0,310,175,.18,.069],[.08,203,150,.12,.035]],
- finish:[[0,470,820,.20,.052],[.09,770,1230,.23,.044],[.18,1360,1520,.23,.026]],
- goal:[[0,570,910,.12,.05],[.075,930,1140,.13,.05],[.2,1160,1450,.26,.04],[.22,1700,1750,.25,.018]],
- lab:[[0,420,1080,.18,.052],[.095,1180,1260,.15,.035]],
- retry:[[0,360,330,.18,.049],[.09,440,380,.16,.032]]
+ tap:[[0,830,305,.067,.067],[.003,340,128,.08,.048]],
+ start:[[0,285,520,.12,.075],[.08,520,825,.165,.058]],
+ flip:[[0,270,920,.068,.043],[.045,1120,440,.056,.038]],
+ hint:[[0,680,715,.18,.042],[.045,1390,1440,.22,.022]],
+ right:[[0,540,705,.135,.083],[.085,978,1050,.245,.07],[.09,1975,2105,.14,.026]],
+ combo:[[0,610,860,.12,.077],[.066,1000,1180,.166,.064],[.148,1490,1520,.23,.048],[.19,2260,2310,.19,.014]],
+ wrong:[[0,330,225,.145,.09,'triangle'],[.11,215,132,.185,.085,'triangle'],[.116,440,260,.18,.024]],
+ goal:[[0,450,860,.11,.08],[.084,900,1100,.17,.069],[.19,1100,1500,.32,.068],[.24,2220,2270,.3,.024]],
+ lab:[[0,310,820,.135,.084],[.09,828,1330,.235,.072],[.18,1630,1710,.18,.032]],
+ retry:[[0,475,365,.19,.059],[.135,385,490,.25,.056]],
+ finish:[]
 }
-function sound(kind){
+// Each star has a glassy strike. A short two-part brass-like burst closes the animation.
+function celebration(n){
+ const cues=[]
+ for(let i=0;i<n;i++){
+  const t=.08+.26*i, f=[740,940,1220][i]
+  cues.push([t,f*.72,f,.17,.082],[t+.026,f,f,.38,.05],[t+.028,f*2.03,f*2,.24,.028],[t,210,90,.105,.07])
+ }
+ for(const [t,hz,d] of [[.85,390,.128],[1.006,522,.72]]){
+  for(const [ratio,amp] of [[.5,.075],[1,.104],[1.5,.055],[2,.043],[3,.023],[4,.01]])
+   cues.push([t,hz*ratio*.95,hz*ratio,d,amp,'brass'])
+ }
+ if(n===3)cues.push([1.13,1580,1590,.32,.034],[1.245,2120,2130,.34,.027],[1.36,2610,2620,.31,.017])
+ return cues
+}
+const playing=new Set()
+function stopEffects(){for(const node of playing)try{node.stop()}catch{}playing.clear()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopEffects()})
+function sound(kind,n=3){
  effectSeq++
  if(P.sound===false||P.volume===0||document.hidden)return
  try{
@@ -48,15 +92,19 @@ function sound(kind){
   if(!audioCtx||audioCtx.state==='closed')audioCtx=new AC()
   const ctx=audioCtx
   if(ctx.state!=='running')ctx.resume().catch(()=>{})
-  for(const [delay,f1,f2,length,level] of effects[kind]){
-   const osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime+delay+.004
+  const base=ctx.currentTime+.008
+  const notes=kind==='finish'?celebration(n):effects[kind]
+  for(const [delay,f1,f2,length,level,wave] of notes){
+   const osc=ctx.createOscillator(),gain=ctx.createGain(),t=base+delay
+   if(wave==='triangle')osc.type=wave
    osc.frequency.setValueAtTime(f1,t)
-   osc.frequency.exponentialRampToValueAtTime(f2,t+length*.78)
+   osc.frequency.exponentialRampToValueAtTime(f2,t+(wave==='brass' ? 0.022 : length*.58))
    gain.gain.setValueAtTime(0,t)
    gain.gain.linearRampToValueAtTime(level*(P.volume??65)/65,t+.006)
+   if(wave==='brass')gain.gain.linearRampToValueAtTime(level*(P.volume??65)/85,t+length*.55)
    gain.gain.exponentialRampToValueAtTime(.0001,t+length)
    osc.connect(gain);gain.connect(ctx.destination)
-   osc.onended=()=>{osc.disconnect();gain.disconnect()}
+   playing.add(osc);osc.onended=()=>{playing.delete(osc);osc.disconnect();gain.disconnect()}
    osc.start(t);osc.stop(t+length+.01)
   }
  }catch(e){/* Lessons still work if the device has no available audio output. */}
@@ -65,7 +113,8 @@ document.addEventListener('click',e=>{
  const button=e.target.closest('button,summary')
  if(!button||button.disabled||button.matches('[data-silent],button[type=submit]'))return
  const id=effectSeq
- queueMicrotask(()=>{if(id===effectSeq)sound('tap')})
+ const cue=button.matches('summary,nav button,.subject')?'flip':'tap'
+ setTimeout(()=>{if(id===effectSeq)sound(cue)},0)
 },true)
 function labResult(ok){
  const w=$('win')
@@ -74,12 +123,52 @@ function labResult(ok){
  w.textContent=ok?'✓ Výzva splněna!':''
 }
 function soundControls(){
- return `<section class="panel"><div class="row between"><b>Zvukové efekty</b><button id="fxSwitch" data-silent role="switch" aria-checked="${P.sound!==false}" onclick="toggleFx(this)">${P.sound===false?'Vypnuto':'Zapnuto'}</button></div><p class="muted">Tlačítka, odpovědi a odměny. Předčítání zůstává samostatné.</p><label for="vol">Hlasitost · <b id="percent">${P.volume??65} %</b></label><input id="vol" type="range" min="0" max="100" step="5" value="${P.volume??65}" oninput="P.volume=+this.value;$('percent').textContent=this.value+' %'" onchange="save();sound('right')"><div class="grid"><button class="chip" data-silent onclick="sound('right')">✓ Správně</button><button class="chip" data-silent onclick="sound('wrong')">× Chyba</button></div></section>`
+ return `<section class="panel"><div class="row between"><b>Zvukové efekty</b><button id="fxSwitch" data-silent role="switch" aria-checked="${P.sound!==false}" onclick="toggleFx(this)">${P.sound===false?'Vypnuto':'Zapnuto'}</button></div><p class="muted">Tlačítka, odpovědi a odměny. Předčítání zůstává samostatné.</p><label for="vol">Hlasitost · <b id="percent">${P.volume??65} %</b></label><input id="vol" type="range" min="0" max="100" step="5" value="${P.volume??65}" oninput="P.volume=+this.value;$('percent').textContent=this.value+' %'" onchange="save();sound('right')"><div class="grid"><button class="chip" data-silent onclick="sound('right')">✓ Správně</button><button class="chip" data-silent onclick="sound('wrong')">× Chyba</button></div><button class="full pale" data-silent onclick="stopEffects();sound('finish',3)">★ ★ ★ Přehrát vítězné tadá</button></section>`
 }
 function toggleFx(btn){
  P.sound=P.sound===false;save()
  btn.setAttribute('aria-checked',P.sound);btn.textContent=P.sound?'Zapnuto':'Vypnuto'
- if(P.sound)sound('tap')
+ if(P.sound)sound('tap');else stopEffects()
+}
+
+function medalCount(z,pass){
+ if(!pass)return 0
+ if(z.correct===z.tasks.length&&!z.hints)return 3
+ return z.correct*5>=z.tasks.length*4&&(!z.hints||z.correct===z.tasks.length)?2:1
+}
+function rankOf(id,l){return P.medals?.[id*3+l]||0}
+function medalsTotal(s){return Object.entries(P.medals||{}).reduce((n,[k,v])=>n+(Math.floor(Number(k)/156)===s?v:0),0)}
+function personalBest(id,l){
+ const n=rankOf(id,l)
+ return n?`<span class="bestStars" aria-label="Nejlepší výsledek ${n} ze 3">${'★'.repeat(n)}${'☆'.repeat(3-n)}</span>`:''
+}
+function burst(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return ''
+ const palette=['#ffde54','#ff8a93','#75f9e4','#fff','#ba9eff','#6ccaff']
+ return '<div class="confetti" aria-hidden="true">'+Array.from({length:44},(_,i)=>
+ `<i style="left:${(i*47)%101}%;background:${palette[i%6]};--delay:${(i*19)%47/100}s;--drift:${(i*13)%79-39}px;--life:${1.25+i%8/8}s"></i>`).join('')+'</div>'
+}
+function prizeStar(i,n){
+ const lit=i<n
+ return `<div class="prize ${lit?'lit':''}" style="--delay:${.08+i*.26}s"><svg viewBox="0 0 100 104" aria-hidden="true"><path fill="${lit?'#ce6904':'#192e70'}" transform="translate(0 6)" d="M50 4L65 32L97 38L74 62L79 94L50 80L21 94L26 62L3 38L35 32Z"/><path fill="${lit?'#ffcd32':'#45599c'}" stroke="${lit?'#ffef9f':'#7486c0'}" stroke-width="4" stroke-linejoin="round" d="M50 4L65 32L97 38L74 62L79 94L50 80L21 94L26 62L3 38L35 32Z"/>${lit?'<path fill="#fff094" d="M50 9L50 49L9 39L37 35Z"/><path fill="#f79419" d="M50 49L91 40L71 61L76 89L50 77Z"/><path d="M36 40L42 39L49 25" stroke="white" fill="none" stroke-width="5" stroke-linecap="round"/>':''}</svg></div>`
+}
+function victory(z,pass,pct,n){
+ const won=z.tasks.some(t=>t.goal)
+ const title=pass?(z.mode==='exam'?'Zkouška splněna!':'Úkol dokončen!'):'Ještě jeden pokus?'
+ const msg=n===3?'Bez jediné chyby a bez nápovědy!':pass?'Pro tři hvězdy odpověz na vše správně bez pomoci.':'Na splnění potřebuješ '+Math.ceil(z.pos*(z.mode==='exam'?0.75:0.7))+' správných odpovědí.'
+ return `<section class="podium ${pass?'winner':''}" aria-live="polite">
+ ${pass?burst():''}<div class="tag">${esc(z.title)}${z.mode==='path'?' · Lekce '+(z.l+1):''}</div>
+ <div class="trophies" role="img" aria-label="Získané hvězdy ${n} ze 3">${[0,1,2].map(i=>prizeStar(i,n)).join('')}</div>
+ <div class="champ">${owl}</div>
+ <h1>${title}</h1><p>${msg}</p>
+ <div class="scoreline"><div><strong>${z.correct} / ${z.pos}</strong>Správně</div><div><strong>${pct} %</strong>Úspěšnost</div><div><strong>+${z.stars} ★</strong>Body</div></div>
+ ${won?'<div class="goalBadge">✓ Denní cíl splněn!</div>':''}</section>`
+}
+function nextAction(z,pass){
+ if(z.mode!=='path')return ''
+ if(!pass)return `<button class="main full" onclick="start(${z.id},${z.l})">Zkusit znovu ↻</button>`
+ const next=z.l<2?`start(${z.id},${z.l+1})`:D[z.id].i<51?`lesson(${z.id+1})`:'training()'
+ return `<button class="main full" onclick="${next}">${z.l<2?'Další lekce':D[z.id].i<51?'Další téma':'Maturitní trénink'} →</button>`
 }
 
 const $=id=>document.getElementById(id),subjects=['Fyzika','Elektronika','Elektrotechnika','Chemie'],symbols=['⚛','◈','ϟ','⚗'],colors=[['#365ed1','#e6eeff','#1a389c'],['#7540c1','#f0e9ff','#4a238f'],['#ad490c','#ffefdb','#833208'],['#007c69','#d8f7ed','#005448']],icons=['M3 11 12 3 21 11V21H15V14H9V21H3Z','M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21','M3 11A9 9 0 1 1 5 18M3 4V11H10','M9 3H15M10 3V10L3 21H21L14 10V3M7 15H17','M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7M4 21Q4 14 12 14Q20 14 20 21Z']
@@ -99,7 +188,7 @@ $('box').innerHTML=(!storageOK?'<p class="bad">Úložiště není dostupné. Zá
 $('nav').style.display=v==='quiz'?'none':'flex'
 $('nav').innerHTML=['Cesta','Učebna','Trénink','Pokusy','Profil'].map((n,i)=>`<button onclick="go(${i})" class="${i===t?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[i]}"/></svg>${n}</button>`).join('')
 window.scrollTo(0,0)}
-function go(t){if(view==='quiz'&&!confirm('Opustit lekci? Rozehraná sada zůstane uložená.'))return;stopVoice();[home,library,training,lab,profile][t]()}
+function go(t){if(view==='result')stopEffects();if(view==='quiz'&&!confirm('Opustit lekci? Rozehraná sada zůstane uložená.'))return;stopVoice();[home,library,training,lab,profile][t]()}
 function back(){if(view==='home')return false;if(view==="lesson")go(from);else if(view==='oral')library();else go(view==='quiz'?tab:0);return true}
 function nextTopic(){return course().find(x=>level(x.id)<3)||course()[51]}
 function change(s){S=P.sub=s;save();G=Math.floor(nextTopic().i/4);filter=-1;search='';home()}
@@ -172,8 +261,8 @@ function stopVoice(){if(window.Phone)Phone.stop();else if(window.speechSynthesis
 function voice(s){stopVoice();if(window.Phone)Phone.speak(s);else if(window.speechSynthesis){let u=new SpeechSynthesisUtterance(s);u.lang='cs-CZ';speechSynthesis.speak(u)}else alert('Předčítání vyžaduje český hlas v zařízení.')}
 const fmt=n=>String(+n.toFixed(5)).replace('.',','),unit=x=>x.u==='1'?'':x.u,sub=(s,a,b)=>s.replaceAll('@',a).replaceAll('#',b),pretty=f=>f.replaceAll('**','^').replaceAll('*',' × ').replaceAll('/',' ÷ ').replaceAll('sqrt','√').replaceAll('abs','abs').replace(/(\d)\.(\d)/g,'$1,$2')
 function work(x,a,b){let v=F[x.id](a,b);return `<div class="tag">Postup · a = ${a}, b = ${b}</div><div class="eq">${pretty(x.f)}</div><div>${pretty(x.f.replace(/\ba\b/g,a).replace(/\bb\b/g,b))} ${Math.abs(+v.toFixed(5)-v)>1e-10?'≈':'='} <b>${fmt(v)} ${unit(x)}</b></div>`+(x.f.includes('min')?'min vybírá menší hodnotu.':x.f.includes('abs')?'abs znamená absolutní hodnotu.':x.f.includes('**')?'Znak ^ označuje mocninu.':'')}
-function lesson(id){if(view!=='lesson')from=tab;current=id;let x=D[id],l=level(id);G=Math.floor(x.i/4)
-paint(`<button class="flat" onclick="go(from)">← ${subjects[S]} · ${grade(x.i)}</button><h1>${x.t}</h1>${bar(l,3)}<div class="panel"><div class="row between"><b>Jak to funguje?</b><button class="chip" onclick="voice($('read').innerText)">▷ Přečíst</button></div><div id="read"><p>${x.d}</p>${x.p.map(([t,d])=>`<p><b>${t}</b> – ${d}.</p>`).join('')}</div><details><summary>Řešený příklad</summary>${sub(x.q,8,4)}<div class="hint">${work(x,8,4)}</div></details><details><summary>Otázka k vysvětlení</summary>${x.c[0]}<details><summary>Ukázat odpověď</summary>${x.c[1]}</details></details></div>${['Pojmy a souvislosti','Výpočty s výběrem','Samostatné řešení'].map((s,i)=>`<button class="item ${l===i?'main':''}" onclick="start(${id},${i})"><span class="num">${i<l?'✓':i+1}</span><div class="grow">${s}<div class="tiny">6 otázek · splň alespoň 5</div></div>→</button>`).join('')}<button class="full" onclick="drill(${id})">Dalších 10 výpočtů</button>${focusCase(x)}`,'lesson')}
+function lesson(id){if(view==='result')stopEffects();if(view!=='lesson')from=tab;current=id;let x=D[id],l=level(id);G=Math.floor(x.i/4)
+paint(`<button class="flat" onclick="go(from)">← ${subjects[S]} · ${grade(x.i)}</button><h1>${x.t}</h1>${bar(l,3)}<div class="panel"><div class="row between"><b>Jak to funguje?</b><button class="chip" onclick="voice($('read').innerText)">▷ Přečíst</button></div><div id="read"><p>${x.d}</p>${x.p.map(([t,d])=>`<p><b>${t}</b> – ${d}.</p>`).join('')}</div><details><summary>Řešený příklad</summary>${sub(x.q,8,4)}<div class="hint">${work(x,8,4)}</div></details><details><summary>Otázka k vysvětlení</summary>${x.c[0]}<details><summary>Ukázat odpověď</summary>${x.c[1]}</details></details></div>${['Pojmy a souvislosti','Výpočty s výběrem','Samostatné řešení'].map((s,i)=>`<button class="item ${l===i?'main':''}" onclick="start(${id},${i})"><span class="num">${i<l?'✓':i+1}</span><div class="grow">${s}<div class="tiny">6 otázek · splň alespoň 5</div>${personalBest(id,i)}</div>→</button>`).join('')}<button class="full" onclick="drill(${id})">Dalších 10 výpočtů</button>${focusCase(x)}`,'lesson')}
 function task(id,k,j=0){let x=D[id],p=x.p[k%2],q,ans,opts,calc=false,input=false,a,b,ex=x.d
 if(k<4){let rev=k>=2;q=rev?'Který pojem odpovídá popisu „'+p[1]+'“?':'Co znamená pojem „'+p[0]+'“?';ans=p[rev?0:1];let other=x.p[1-k%2][rev?0:1];let ext=mix(course().filter(y=>y!==x&&Math.abs(y.i-x.i)<5).flatMap(y=>y.p)).map(t=>t[rev?0:1]).filter(v=>v!==ans&&v!==other);opts=mix([ans,other,ext[0]]);ex=p[0]+' – '+p[1]+'. '+x.d}
 else if(k===10){[q,ans,,ex]=x.h;opts=mix(x.h.slice(1,3))}
@@ -188,7 +277,7 @@ if(k===8||k===9){
 }
 return {id,k,q,ans,opts,calc,input,a,b,ex}}
 function begin(title,tasks,mode,id=-1,l=-1){if(P.resume&&view!=='result'&&!confirm('Nahradit rozehranou sadu? Získané hvězdy a opakování zůstanou.'))return
-quiz=P.resume={title,tasks,mode,id,l,s:S,pos:0,correct:0,hints:0,stars:0,startTab:tab,wrong:[]};save();ask()}
+stopEffects();sound('start');quiz=P.resume={title,tasks,mode,id,l,s:S,pos:0,correct:0,hints:0,stars:0,startTab:tab,wrong:[]};save();ask()}
 function start(id,l){if(l>level(id)){alert('Nejprve dokonči předchozí lekci tohoto tématu.');return}begin(D[id].t,mix([[0,1,2,3,4,5],[6,6,8,6,9,6],[4,8,9,7,7,7]][l]).map(k=>task(id,k)),'path',id,l)}
 function drill(id){begin(D[id].t,Array.from({length:10},()=>task(id,7)),'drill',id)}
 function resume(){quiz=P.resume;S=P.sub=quiz.s;filter=-1;search='';G=Math.floor(D[quiz.tasks[quiz.pos].id].i/4);tab=quiz.startTab;save();ask()}
@@ -196,22 +285,29 @@ function ask(){let z=quiz,t=z.tasks[z.pos],x=D[t.id],u=t.calc?unit(x):''
 paint(`<div class="row"><button class="flat" onclick="go(tab)">✕</button><div class="grow">${bar(z.pos,z.tasks.length)}</div><b>${z.pos+1} / ${z.tasks.length}</b></div><div class="row between"><small>${subjects[S]} · ${x.t}</small><button class="chip" onclick="voice(quiz.tasks[quiz.pos].q)">▷ Poslech</button></div><div class="quiz">${t.q}</div><div id="options">${t.input?`<form onsubmit="event.preventDefault();answer($('number').value)"><div class="row"><input id="number" aria-label="Výsledek" placeholder="Výsledek" inputmode="decimal" autocomplete="off"><b>${u}</b><button type="button" class="chip" onclick="sign()">±</button></div><small>Zaokrouhli na 5 desetinných míst, pokud je potřeba. Lze zadat i zlomek.</small><button type="submit" class="main full">Zkontrolovat</button><div id="note"></div></form>`:t.opts.map((v,i)=>`<button class="choice" data-silent onclick="answer(quiz.tasks[quiz.pos].opts[${i}])">${v} ${u}</button>`).join('')}</div>
 <div id="response"></div>${z.mode==='exam'?'':'<button id="help" class="flat full" onclick="hint()">Potřebuji nápovědu</button><div id="hint"></div>'}`,'quiz');if(t.hint)hint();if(t.checked)feedback()}
 function sign(){let e=$('number');e.value=e.value.startsWith('-')?e.value.slice(1):'-'+e.value;e.focus()}
-function hint(){let t=quiz.tasks[quiz.pos],x=D[t.id];if(!t.hint){quiz.hints++;t.hint=true;save()}$('help').hidden=true;$('hint').innerHTML=`<div class="hint">${t.k>=6&&t.k<=9?'a = '+t.a+', b = '+t.b+'<p class="eq">'+pretty(x.f)+'</p>':x.d}<small>Za tuto otázku nezískáš hvězdy.</small></div>`}
+function hint(){let t=quiz.tasks[quiz.pos],x=D[t.id];if(!t.hint){sound('hint');quiz.hints++;t.hint=true;save()}$('help').hidden=true;$('hint').innerHTML=`<div class="hint">${t.k>=6&&t.k<=9?'a = '+t.a+', b = '+t.b+'<p class="eq">'+pretty(x.f)+'</p>':x.d}<small>Za tuto otázku nezískáš hvězdy.</small></div>`}
 function answer(s){let z=quiz,t=z.tasks[z.pos];if(t.checked)return;let ok=s===t.ans
 if(t.input){let r=s.trim().replaceAll(',','.').replace('−','-').split('/');let v=Number(r[0])/(r.length===2?Number(r[1]):1);if(r.length>2||!r.every(x=>/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(x.trim()))||!Number.isFinite(v)){sound('wrong');$('note').textContent='Zadej číslo nebo zlomek s nenulovým jmenovatelem.';return}ok=Math.abs(v-F[t.id](t.a,t.b))<=0.000005001}
 t.checked=true;t.ok=ok;t.chosen=s.slice(0,100);let key=t.id+':'+t.k,old=P.review[key],stage=ok&&!t.hint?Math.min((old?.stage??-1)+1,5):-1
 P.review[key]={stage,due:day()+(stage<0?0:[1,3,7,14,30,60][stage])}
 if(ok){z.correct++;if(!t.hint){P.days[day()]=(P.days[day()]||0)+5;P.xp+=5;z.stars+=5}}else z.wrong.push(t.id)
-t.goal=ok&&!t.hint&&P.days[day()]>=P.goals&&P.days[day()]-5<P.goals;sound(t.goal?'goal':ok?'right':'wrong');save();feedback()}
+t.goal=ok&&!t.hint&&P.days[day()]>=P.goals&&P.days[day()]-5<P.goals;z.combo=ok&&!t.hint?(z.combo||0)+1:0;t.combo=z.combo
+sound(t.goal?'goal':!ok?'wrong':t.combo>=3?'combo':'right');save();feedback()}
 function feedback(){let z=quiz,t=z.tasks[z.pos],x=D[t.id],u=t.calc?unit(x):'';$('options').innerHTML='<small>Tvoje odpověď · '+esc(t.chosen)+' '+u+'</small>';if($('help')){$('help').hidden=true;$('hint').innerHTML=''}
-$('response').innerHTML=`<div class="${t.ok?'ok':'bad'}"><h3>${t.ok?t.hint?'Správně s pomocí':'Správně! +5 ★':'Ještě to procvičíme'}</h3><p><b>${t.ans} ${u}</b></p>${t.ex}${t.goal?'<div class="goalBadge">★ Dnešní cíl splněn!</div>':''}</div><button class="main full" data-silent onclick="advance()">${z.pos+1===z.tasks.length?'Vyhodnotit':'Pokračovat'} →</button>`}
+$('response').innerHTML=`<div class="${t.ok?'ok':'bad'}"><h3>${t.ok?t.hint?'Správně s pomocí':'Správně! +5 ★':'Ještě to procvičíme'}</h3>${t.combo>=3?'<span class="combo">🔥 '+t.combo+' správně v řadě!</span>':''}<p><b>${t.ans} ${u}</b></p>${t.ex}${t.goal?'<div class="goalBadge">★ Dnešní cíl splněn!</div>':''}</div><button class="main full" data-silent onclick="advance()">${z.pos+1===z.tasks.length?'Vyhodnotit':'Pokračovat'} →</button>`}
 function advance(){let z=quiz;if(!z.tasks[z.pos].checked)return;if(++z.pos<z.tasks.length){sound('tap');save();ask();return}
 let pct=Math.round(z.correct*100/z.pos),pass=pct>=(z.mode==='exam'?75:70)
-sound(pass?'finish':'retry');if(z.mode==='path'&&pass)P.levels[z.id]=Math.max(level(z.id),z.l+1)
+const n=medalCount(z,pass)
+stopEffects();sound(pass?'finish':'retry',n)
+if(z.mode==='path'&&pass){
+ P.levels[z.id]=Math.max(level(z.id),z.l+1)
+ P.medals=P.medals||{}
+ P.medals[z.id*3+z.l]=Math.max(rankOf(z.id,z.l),n)
+}
 if(z.mode==='exam')P.exam[S]=Math.max(P.exam[S]||0,pct)
 P.resume=null;if(z.mode==="path"&&pass&&course().slice(4*G,4*G+4).every(x=>level(x.id)===3)&&G<12)G++;save()
 let wrong=[...new Set(z.wrong)]
-paint(`<div class="hero"><div class="grow"><div class="tag">${z.title}</div><h1>${pass?'Skvělá práce!':'Zkusíme to znovu'}</h1>${z.correct} z ${z.pos} správně · ${pct} %<p>+${z.stars} ★</p></div>${owl}</div>${z.mode==='exam'&&pass?'<div class="panel"><div class="tag">Herní diplom · '+subjects[S]+'</div><h2>'+esc(P.name)+'</h2>Úspěšně zvládnutý maturitní trénink · '+pct+' %</div>':''}${z.mode==='path'?`<button class="main full" onclick="lesson(${z.id})">${pass?'Zpět k tématu':'Zopakovat téma'}</button>`:''}${wrong.length?'<h2>Co si zopakovat</h2>'+wrong.map(i=>listItem(D[i])).join(''):'<p>Všechny otázky správně!</p>'}<button class="full" onclick="go(0)">Na cestu</button>`,'result')}
+paint(`${victory(z,pass,pct,n)}${nextAction(z,pass)}${z.mode==='exam'&&pass?'<div class="panel"><div class="tag">Herní diplom · '+subjects[S]+'</div><h2>'+esc(P.name)+'</h2>Úspěšně zvládnutý maturitní trénink · '+pct+' %</div>':''}${z.mode==='path'?`<button class="full" onclick="lesson(${z.id})">${pass?'Zpět k tématu':'Přečíst si výklad'}</button>`:''}${wrong.length?'<h2>Co si zopakovat</h2>'+wrong.map(i=>listItem(D[i])).join(''):'<p>Všechny otázky správně!</p>'}<button class="full" onclick="go(0)">Na cestu</button>`,'result')}
 function training(){let n=due().length;paint(`<div class="tag">${subjects[S]}</div><h1>Trénink</h1><div class="panel"><h3>Opakování · ${n}</h3><p>Chyby a otázky s nápovědou se vracejí hned. Po úspěchu následuje opakování za 1, 3, 7, 14, 30 a 60 dní.</p><button class="main full" onclick="review()" ${n?'':'disabled'}>${n?'Zopakovat až 12 otázek':'Dnes máš splněno'}</button></div>
 <div class="panel"><h3>Trénink podle kapitoly</h3><select id="school" aria-label="Ročník" onchange="chooseYear(+this.value,true)">${yearOptions(year(G))}</select><select id="year" aria-label="Kapitola" onchange="G=+this.value">${options(G)}</select><select id="set">${sets.map((x,i)=>`<option value="${i}">${i+1}. ${x}</option>`).join('')}</select><button class="full" onclick="setTest()">Začít sadu · 20 otázek</button><button class="full" onclick="cards()">Kartičky · 8 pojmů</button><button class="full pale" onclick="challenge()">Rozšíření · 4 úlohy s rozborem</button></div>
 <div class="panel"><h3>Maturitní trénink</h3><p>24 otázek ze všech čtyř ročníků SŠ včetně šesti rozborů. Bez nápovědy. Pro herní diplom získej alespoň 75 %.</p><p>Nejlepší výsledek <b>${P.exam[S]||0} %</b></p><button class="main full" onclick="exam()">Spustit zkoušku</button></div>`,'training',2)}
@@ -233,8 +329,8 @@ let v=[a*b,a*b/20,a/b,100*a/(a+10*b)][S],art=[
 $('sim').innerHTML=`<svg viewBox="0 0 320 170" style="color:var(--g);width:100%;max-height:240px;font-size:15px">${art}</svg><p class="eq">${['s = v × t','Uₛ = U × D','I = U ÷ R','w = m₁ ÷ m × 100 %'][S]} = ${fmt(v)} ${['m','V','A','%'][S]}</p>`;labResult(v===[60,3,2,20][S])}
 function profile(){let w=Object.keys(P.days).filter(k=>+k>=week()&&+k<week()+7).reduce((a,k)=>a+P.days[k],0)
 paint(`<div class="tag">Můj profil</div><h1>${esc(P.name)}</h1>${soundControls()}<div class="panel"><label>Vybrat studenta<select onchange="switchP(+this.value)">${state.list.map((x,i)=>`<option value="${i}" ${i===state.at?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label><input id="name" maxlength="24" placeholder="Jméno nebo přezdívka"><div class="row"><button onclick="nameP(false)">Přejmenovat</button><button onclick="nameP(true)">Přidat profil</button></div><p>Denní cíl ve hvězdách</p><select onchange="P.goals=+this.value;save();profile()">${[15,30,60,100].map(n=>`<option ${n===P.goals?'selected':''}>${n}</option>`).join('')}</select>Tento týden · ${w} / ${5*P.goals} ★${bar(w,5*P.goals)}<small>Týdenní úkol odpovídá pěti denním cílům.</small></div>
-<div class="panel"><b>Dokončené lekce</b>${subjects.map((s,i)=>{let n=D.filter(x=>x.s===i).reduce((v,x)=>v+level(x.id),0);return `<p>${s} · ${n}/156</p>${bar(n,156)}`}).join('')}</div>
-<div class="panel"><h3>Záloha a obnova</h3><p>Profily se ukládají jen v zařízení. Před odinstalováním je zálohuj. Soubor obsahuje jména, poznámky a postup v čitelné podobě. Obnova přidá kopie bez rozehraných sad.</p><button class="full" onclick="backup()">Uložit zálohu</button><button class="full" onclick="if(window.Phone)Phone.restore();else $('file').click()">Přidat profily ze zálohy</button><input id="file" hidden type="file" accept=".json" onchange="if(this.files[0])this.files[0].text().then(importData)"><button class="full" onclick="voice('Ahoj! Jsem sova Ota. Budeme spolu objevovat vědu.')">Vyzkoušet český hlas</button></div><small>Vědánek 1.0.0 · Rozdělení podle tříd je doporučené. Maturitní trénink je vlastní sada, obsah se může od školních okruhů lišit.</small>`,'profile',4)}
+<div class="panel"><b>Dokončené lekce</b>${subjects.map((s,i)=>{let n=D.filter(x=>x.s===i).reduce((v,x)=>v+level(x.id),0);return `<p>${s} · ${n}/156<br><small>Hvězdy z lekcí · ${medalsTotal(i)} / 468</small></p>${bar(n,156)}`}).join('')}</div>
+<div class="panel"><h3>Záloha a obnova</h3><p>Profily se ukládají jen v zařízení. Před odinstalováním je zálohuj. Soubor obsahuje jména, poznámky a postup v čitelné podobě. Obnova přidá kopie bez rozehraných sad.</p><button class="full" onclick="backup()">Uložit zálohu</button><button class="full" onclick="if(window.Phone)Phone.restore();else $('file').click()">Přidat profily ze zálohy</button><input id="file" hidden type="file" accept=".json" onchange="if(this.files[0])this.files[0].text().then(importData)"><button class="full" onclick="voice('Ahoj! Jsem sova Ota. Budeme spolu objevovat vědu.')">Vyzkoušet český hlas</button></div><small>Vědánek 1.0.1 · Rozdělení podle tříd je doporučené. Maturitní trénink je vlastní sada, obsah se může od školních okruhů lišit.</small>`,'profile',4)}
 function switchP(i){P=state.list[state.at=i];S=P.sub;search='';filter=-1;G=Math.floor(nextTopic().i/4);save();profile()}
 function nameP(add){let n=$('name').value.trim();if(!n)return alert('Vyplň jméno.');if(add){state.list.push(fresh(n));switchP(state.list.length-1)}else{P.name=n;save();profile()}}
 function backup(){let s=JSON.stringify({vedanek:1,list:state.list.map(p=>({...p,resume:null}))});if(window.Phone)return Phone.backup(s);let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'application/json'}));a.download='Vedanek-zaloha.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
@@ -242,7 +338,8 @@ function importData(raw){try{let o=JSON.parse(raw);if(o.vedanek!==1||!Array.isAr
 let clean=o.list.map(y=>{if(typeof y.name!=='string')throw Error();let x=fresh(y.name.slice(0,24))
 for(let [f,max,lim] of [['levels',207,3],['days',100000,10000000],['exam',3,100],['seen',207,500]])for(let [k,v] of Object.entries(y[f]||{}))if(/^\d+$/.test(k)&&+k<=max&&Number.isInteger(v)&&v>=0&&v<=lim)x[f][k]=v
 for(let [k,v] of Object.entries(y.review||{}))if(/^\d{1,3}:(?:[0-9]|10)$/.test(k)&&+k.split(':')[0]<208&&Number.isInteger(v.due)&&Number.isInteger(v.stage)&&v.stage>=-1&&v.stage<=5)x.review[k]={due:v.due,stage:v.stage}
-if([15,30,60,100].includes(y.goals))x.goals=y.goals;if([0,1,2,3].includes(y.sub))x.sub=y.sub;x.sound=y.sound!==false;x.volume=Number.isInteger(y.volume)&&y.volume>=0&&y.volume<=100?y.volume:65;x.notes={};x.assess={};for(let j=0;j<104;j++){if(j<52&&typeof y.notes?.[j]==='string')x.notes[j]=y.notes[j].slice(0,3000);if(y.assess?.[j]===true)x.assess[j]=true}x.xp=Object.values(x.days).reduce((a,b)=>a+b,0);return x})
+if([15,30,60,100].includes(y.goals))x.goals=y.goals;if([0,1,2,3].includes(y.sub))x.sub=y.sub;x.sound=y.sound!==false;x.volume=Number.isInteger(y.volume)&&y.volume>=0&&y.volume<=100?y.volume:65;x.medals={};for(let k=0;k<624;k++){let v=y.medals?.[k];if([1,2,3].includes(v))x.medals[k]=v}
+x.notes={};x.assess={};for(let j=0;j<104;j++){if(j<52&&typeof y.notes?.[j]==='string')x.notes[j]=y.notes[j].slice(0,3000);if(y.assess?.[j]===true)x.assess[j]=true}x.xp=Object.values(x.days).reduce((a,b)=>a+b,0);return x})
 state.list.push(...clean);switchP(state.list.length-clean.length);alert('Přidáno profilů: '+clean.length)}catch{alert('Tato záloha není platná.')}}
 const subjectArt=['<ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-60 12 12)"/><circle cx="12" cy="12" r="1"/>','<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2V5M15 2V5M9 19V22M15 19V22M2 9H5M2 15H5M19 9H22M19 15H22M9 9H15V15H9Z"/>','<path d="M14 2L4 14H11L10 22L20 9H13Z"/>','<path d="'+icons[3]+'"/>'].map(d=>'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">'+d+'</svg>')
 function oral(i){let [title,q,r,f,g]=O[i];paint(`<button class="flat" onclick="library()">← Učebna</button><div class="tag">${subjects[S]} · ${grade(i%13*4)}</div><h1>${title}</h1><div class="panel"><div class="quiz" id="case">${q}</div><button class="chip" onclick="voice($('case').innerText)">▷ Poslech</button><p>Zkus odpovědět nahlas vlastními slovy nebo si napiš poznámky.</p><textarea id="draft" placeholder="Moje vysvětlení…" maxlength="3000" oninput="P.notes=P.notes||{};P.notes[${i}]=this.value;save()"></textarea><details><summary>Porovnat s ukázkovou odpovědí</summary><p id="model">${r}</p><button class="chip" onclick="voice($('model').innerText)">▷ Přečíst odpověď</button><h3>Vysvětlil/a jsem oba body?</h3>${[f,g].map((s,j)=>`<label class="row"><input style="width:auto" type="checkbox" ${P.assess?.[i*2+j]?'checked':''} onchange="P.assess=P.assess||{};P.assess[${i*2+j}]=this.checked;save()">${s}</label>`).join('')}</details></div><button class="full" onclick="library()">Zpět do učebny</button>`,'oral',1);$('draft').value=P.notes?.[i]||''}
